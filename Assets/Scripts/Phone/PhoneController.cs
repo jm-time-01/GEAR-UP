@@ -20,7 +20,7 @@ public class PhoneController : MonoBehaviour
     // Ordem: Shop, Sound, Phone, Minigame, Messages, Map
     public GameObject[] appScreens = new GameObject[6];
 
-    [Header("Elementos ocultados durante o mapa completo")]
+    [Header("Elementos ocultados durante loja e mapa")]
     public GameObject minimapa;
     public GameObject iconesChamados;
 
@@ -28,7 +28,23 @@ public class PhoneController : MonoBehaviour
 
     public bool IsPhoneOpen => phoneOpen;
 
+    public bool IsShopOpen =>
+        currentApp != null &&
+        appScreens != null &&
+        appScreens.Length > 0 &&
+        currentApp == appScreens[0];
+
+    public bool IsMapOpen =>
+        currentApp != null &&
+        appScreens != null &&
+        appScreens.Length > 5 &&
+        currentApp == appScreens[5];
+
+    public bool IsFullScreenAppOpen =>
+        IsShopOpen || IsMapOpen;
+
     public event Action<bool> OnPhoneStateChanged;
+    public event Action<bool> OnFullScreenAppStateChanged;
 
     private void Start()
     {
@@ -90,15 +106,13 @@ public class PhoneController : MonoBehaviour
 
     public void ShowApps()
     {
-        RestaurarElementosMapa();
+        CloseAllApps();
 
         if (appsPanel != null)
             appsPanel.SetActive(true);
-
-        CloseAllApps();
     }
 
-    public void CloseAllApps()
+    public void CloseAllApps(bool notificarMudanca = true)
     {
         if (appScreens != null)
         {
@@ -110,6 +124,11 @@ public class PhoneController : MonoBehaviour
         }
 
         currentApp = null;
+
+        RestaurarElementosMapa();
+
+        if (notificarMudanca)
+            OnFullScreenAppStateChanged?.Invoke(false);
     }
 
     public void OpenAppByIndex(int index)
@@ -121,15 +140,11 @@ public class PhoneController : MonoBehaviour
             return;
         }
 
-        if (index != 5)
-        {
-            RestaurarElementosMapa();
-        }
-
         if (appsPanel != null)
             appsPanel.SetActive(false);
 
-        CloseAllApps();
+        // Fecha o aplicativo anterior sem disparar um evento intermediário.
+        CloseAllApps(false);
 
         if (appScreens[index] != null)
         {
@@ -137,10 +152,14 @@ public class PhoneController : MonoBehaviour
             currentApp = appScreens[index];
         }
 
-        if (index == 5)
-        {
+        bool telaCompleta = IsFullScreenAppOpen;
+
+        if (telaCompleta)
             OcultarElementosMapa();
-        }
+        else
+            RestaurarElementosMapa();
+
+        OnFullScreenAppStateChanged?.Invoke(telaCompleta);
     }
 
     public void OpenShop()
@@ -175,13 +194,7 @@ public class PhoneController : MonoBehaviour
 
     public void BackToApps()
     {
-        if (currentApp != null)
-        {
-            currentApp.SetActive(false);
-            currentApp = null;
-        }
-
-        RestaurarElementosMapa();
+        CloseAllApps();
 
         if (appsPanel != null)
             appsPanel.SetActive(true);
