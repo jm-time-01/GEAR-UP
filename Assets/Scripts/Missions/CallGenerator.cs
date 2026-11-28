@@ -185,7 +185,7 @@ public class CallGenerator : MonoBehaviour
                     Mathf.Max(pneuMinimo, pneuMaximo)
                 );
 
-            case RepairType.AguaRadiador:
+            case RepairType.Radiador:
                 return UnityEngine.Random.Range(
                     radiadorMinimo,
                     Mathf.Max(radiadorMinimo, radiadorMaximo)

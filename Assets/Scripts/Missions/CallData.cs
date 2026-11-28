@@ -7,7 +7,7 @@ public enum RepairType
 {
     Bateria,
     Pneu,
-    AguaRadiador
+    Radiador
 }
 
 // Situação atual do chamado

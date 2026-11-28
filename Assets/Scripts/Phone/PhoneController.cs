@@ -20,7 +20,7 @@ public class PhoneController : MonoBehaviour
     // Ordem: Shop, Sound, Phone, Minigame, Messages, Map
     public GameObject[] appScreens = new GameObject[6];
 
-    [Header("Elementos ocultados durante loja e mapa")]
+    [Header("Elementos ocultados durante loja,mapa.Mensagem,Minigame e telefone")]
     public GameObject minimapa;
     public GameObject iconesChamados;
 
@@ -40,8 +40,14 @@ public class PhoneController : MonoBehaviour
         appScreens.Length > 5 &&
         currentApp == appScreens[5];
 
+    public bool IsMessagesOpen =>
+        currentApp != null &&
+        appScreens != null &&
+        appScreens.Length > 4 &&
+        currentApp == appScreens[4];
+
     public bool IsFullScreenAppOpen =>
-        IsShopOpen || IsMapOpen;
+        IsShopOpen || IsMapOpen || IsMessagesOpen;
 
     public event Action<bool> OnPhoneStateChanged;
     public event Action<bool> OnFullScreenAppStateChanged;
