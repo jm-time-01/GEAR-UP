@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72e5606d9fa17de40b694287c990c145, type: 3}
+  m_Name: Chave De Fenda
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Chave de Fenda
+  icon: {fileID: -1500615, guid: be41613dafda0344a9b5c9c470fbec5f, type: 3}
+  stackable: 0
+  maxStack: 1
+  worldPrefab: {fileID: 4931081245925928140, guid: 2be9d988fa6eca34582f1df0ff981708, type: 3}
+  heldPrefab: {fileID: 4931081245925928140, guid: 2be9d988fa6eca34582f1df0ff981708, type: 3}
+  heldPosition: {x: 0, y: 0, z: 0}
+  heldRotation: {x: 66.516, y: 163.15, z: 3.861}

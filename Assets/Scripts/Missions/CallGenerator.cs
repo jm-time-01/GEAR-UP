@@ -28,10 +28,6 @@ public class CallGenerator : MonoBehaviour
     public float pneuMinimo = 80f;
     public float pneuMaximo = 150f;
 
-    [Header("PAGAMENTO - RADIADOR")]
-    public float radiadorMinimo = 120f;
-    public float radiadorMaximo = 250f;
-
     [Header("VEÍCULO QUEBRADO")]
     public GameObject prefabCarroQuebrado;
 
@@ -183,12 +179,6 @@ public class CallGenerator : MonoBehaviour
                 return UnityEngine.Random.Range(
                     pneuMinimo,
                     Mathf.Max(pneuMinimo, pneuMaximo)
-                );
-
-            case RepairType.Radiador:
-                return UnityEngine.Random.Range(
-                    radiadorMinimo,
-                    Mathf.Max(radiadorMinimo, radiadorMaximo)
                 );
 
             default:

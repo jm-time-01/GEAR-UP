@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ce3317cc1e5df64fabbebc372028a27, type: 3}
+  m_Name: ChaveCarro
+  m_EditorClassIdentifier: Assembly-CSharp::ProdutoLoja
+  nome: Chave do Carro
+  descricao: 
+  imagem: {fileID: 1697378136, guid: a26c005bce7641049aa8547d99669d6e, type: 3}
+  preco: 100
+  item: {fileID: 11400000, guid: a1d91f416e3546d4b8c45bc5cf097ead, type: 2}

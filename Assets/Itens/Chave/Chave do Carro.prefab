@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6427951300651662453
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.20298284
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.04064101
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.021761954
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9030382
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.41785118
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.09040242
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.04183074
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -48.34
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -17.351
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 13.139
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_Name
+      value: Chave do Carro
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4444903141129578415, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289990216111170836, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: -3767136719003956818, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+    - {fileID: 7089371171924758415, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5667592895525734936}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3790060591077773009}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2025252684088359684}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 223928590130927657}
+  m_SourcePrefab: {fileID: 100100000, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+--- !u!1 &6194070680231149860 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ed74d8fc6c46e547bf4d6a07c68da83, type: 3}
+  m_PrefabInstance: {fileID: 6427951300651662453}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &5667592895525734936
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6194070680231149860}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5264752, y: 1.05302, z: 3.4343781}
+  m_Center: {x: -2.0202208, y: -0.026511334, z: -0.056962714}
+--- !u!54 &3790060591077773009
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6194070680231149860}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &2025252684088359684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6194070680231149860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fa5906fec8f1945a82ef197e523cee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  pickupColor: {r: 1, g: 0.8, b: 0.05, a: 1}
+  repairColor: {r: 0.05, g: 0.9, b: 1, a: 1}
+  thickness: 5
+--- !u!114 &223928590130927657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6194070680231149860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b123a517e1da514591e701345ce6e05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  displayName: Chave do carro
+  kind: 0
+  itemData: {fileID: 11400000, guid: a1d91f416e3546d4b8c45bc5cf097ead, type: 2}
+  repairDuration: 3
+  isRepaired: 0
