@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2146998643117464304
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 88.7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.71
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 144.7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3000405187163864579, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Name
+      value: Carro_Amarelo Quebrado Teste
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3255278493844071387, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3275306956178259760, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3940187079045138170, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8979656937616877883, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8106545232101712094}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7533562848984646496}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 824980372111970463}
+  m_SourcePrefab: {fileID: 100100000, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+--- !u!1 &1228007385131263905 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 166cb63547dd41b42bd33495a5ffb8ef, type: 3}
+  m_PrefabInstance: {fileID: 2146998643117464304}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &8106545232101712094
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228007385131263905}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.3125076, y: 1.6195968, z: 5.6386414}
+  m_Center: {x: -5.9859657, y: 1.0430119, z: 9.886093}
+--- !u!114 &7533562848984646496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228007385131263905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fa5906fec8f1945a82ef197e523cee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlight
+  pickupColor: {r: 1, g: 0.8, b: 0.05, a: 1}
+  repairColor: {r: 0.05, g: 0.9, b: 1, a: 1}
+  thickness: 5
+--- !u!114 &824980372111970463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228007385131263905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0102b866ef36f514e914471c128d5f5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenCarInteractable
+  displayName: Carro Quebrado
+  kind: 1
+  itemData: {fileID: 0}
+  repairDuration: 3
+  isRepaired: 0
+  tipoReparo: 0

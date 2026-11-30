@@ -8,5 +8,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Repair_Battery.unity
+    guid: 0871cd6e5592fc24f9942fd983017f3e
+  - enabled: 1
+    path: Assets/Scenes/Repair_Tire.unity
+    guid: 906e58c292f60824d97ef7f78a1d7f0c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
