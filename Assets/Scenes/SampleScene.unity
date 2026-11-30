@@ -9951,7 +9951,7 @@ MonoBehaviour:
   bateriaMaximo: 200
   pneuMinimo: 80
   pneuMaximo: 150
-  prefabCarroQuebrado: {fileID: 919132149155446097, guid: 892a857b0f7432544aaa782c4d33e16c, type: 3}
+  prefabCarroQuebrado: {fileID: 1030401939461293586, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
   historicoChamados: []
 --- !u!4 &114172937
 Transform:
@@ -180125,7 +180125,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928477606}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -313.53934}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -180134,7 +180134,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 866.0236, y: 539.3443}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1928477609
@@ -200569,7 +200569,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f12e1ada0576ff125f3512d54ab151a6, type: 3}
   m_PrefabInstance: {fileID: 2146330433}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &775244910564680478
+--- !u!1001 &7873543366025843486
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -200577,55 +200577,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1228007385131263905, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
-      propertyPath: m_Name
-      value: Carro_Amarelo Quebrado Teste
-      objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 88.7
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.71
+      value: 2.05
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 144.7
+      value: 3.42
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1891813768942222619, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+    - target: {fileID: 536963530488466671, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1030401939461293586, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
+      propertyPath: m_Name
+      value: Carro_Amarelo Quebrado
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8edf6740467f2d2479931f2ca89ffe39, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 076631b21ab2017448f8737a695c16a2, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -200656,4 +200656,4 @@ SceneRoots:
   - {fileID: 639316838}
   - {fileID: 265884114}
   - {fileID: 1470574672}
-  - {fileID: 775244910564680478}
+  - {fileID: 7873543366025843486}

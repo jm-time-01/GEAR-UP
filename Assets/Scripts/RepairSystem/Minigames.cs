@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class BatteryMinigame : MonoBehaviour
+public class Minigames : MonoBehaviour
 {
     [Header("Botões dos cabos")]
     public Button botaoCaboPositivo;

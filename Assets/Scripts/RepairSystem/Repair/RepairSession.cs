@@ -21,15 +21,17 @@ public class RepairSession : MonoBehaviour
     private bool carregandoMinigame;
     private bool retornandoParaJogo;
 
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ReiniciarSingleton()
+    {
+        Instance = null;
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Debug.LogWarning(
-                "RepairSession duplicado encontrado. Destruindo: " +
-                gameObject.name
-            );
-
             Destroy(gameObject);
             return;
         }
@@ -38,7 +40,7 @@ public class RepairSession : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        Debug.Log("RepairSession inicializado e preservado!");
+        Debug.Log("[RepairSession] Inicializado!");
     }
 
     private void OnDestroy()
@@ -52,10 +54,7 @@ public class RepairSession : MonoBehaviour
     public void IniciarReparo(RepairType tipo)
     {
         if (minigameAberto || carregandoMinigame)
-        {
-            Debug.LogWarning("Já existe um minigame aberto!");
             return;
-        }
 
         repairType = tipo;
 
@@ -94,8 +93,6 @@ public class RepairSession : MonoBehaviour
         reparoAtivo = true;
         carregandoMinigame = true;
 
-        Debug.Log("Iniciando minigame: " + cenaMinigame);
-
         Time.timeScale = 0f;
 
         SceneManager.LoadSceneAsync(
@@ -115,7 +112,7 @@ public class RepairSession : MonoBehaviour
             minigameAberto = true;
             carregandoMinigame = false;
 
-            Debug.Log("Minigame carregado com sucesso!");
+            Debug.Log("[RepairSession] Minigame carregado!");
         }
         else
         {
@@ -155,20 +152,16 @@ public class RepairSession : MonoBehaviour
     private void OnMinigameUnloaded(AsyncOperation operation)
     {
         Time.timeScale = 1f;
-
         retornandoParaJogo = false;
 
-        Debug.Log("Retorno ao jogo principal concluído!");
+        Debug.Log("[RepairSession] Retorno ao jogo concluído!");
     }
 
     public void ConcluirReparo()
     {
         if (!reparoAtivo || !minigameAberto)
         {
-            Debug.LogWarning(
-                "Não existe reparo ativo para concluir!"
-            );
-
+            Debug.LogWarning("Não existe reparo ativo para concluir!");
             return;
         }
 
@@ -177,28 +170,45 @@ public class RepairSession : MonoBehaviour
 
         if (gerador == null)
         {
-            Debug.LogError(
-                "CallGenerator não encontrado na cena principal!"
-            );
-
+            Debug.LogError("CallGenerator não encontrado!");
             return;
         }
 
         if (gerador.chamadoAtual == null || !gerador.servicoAtivo)
         {
-            Debug.LogError(
-                "Não existe chamado ativo para finalizar!"
-            );
-
+            Debug.LogError("Não existe chamado ativo!");
             return;
         }
 
-        Debug.Log("Minigame concluído! Finalizando serviço...");
+        if (MoneyManager.Instance == null)
+        {
+            Debug.LogError("MoneyManager não encontrado!");
+            return;
+        }
 
+        CallData chamado = gerador.chamadoAtual;
+
+        int pagamento = Mathf.RoundToInt(chamado.pagamento);
+
+        if (pagamento <= 0)
+        {
+            Debug.LogError("Pagamento inválido!");
+            return;
+        }
+
+        // Entrega o pagamento ao jogador.
+        MoneyManager.Instance.AdicionarDinheiro(pagamento);
+
+        Debug.Log(
+            "Serviço concluído! Pagamento recebido: R$ " + pagamento
+        );
+
+        // Finaliza o chamado e remove o carro.
         gerador.ConcluirChamado();
 
         reparoAtivo = false;
 
+        // Retorna ao jogo principal.
         VoltarParaJogo();
     }
 
