@@ -1,12 +1,16 @@
 
+using System;
 using UnityEngine;
 
+// Tipos de conserto disponíveis
 public enum RepairType
 {
     Bateria,
-    Pneu
+    Pneu,
+    
 }
 
+// Situação atual do chamado
 public enum CallStatus
 {
     Pendente,

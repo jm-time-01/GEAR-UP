@@ -40,17 +40,18 @@ public class CallGenerator : MonoBehaviour
 
     private GameObject carroAtivo;
 
-    public Transform CarroAtivo =>
-        carroAtivo != null ? carroAtivo.transform : null;
+    public Transform CarroAtivo => carroAtivo != null ? carroAtivo.transform : null;
 
     public bool servicoAtivo { get; private set; }
 
+    // Eventos para integração com outros sistemas
     public event Action<CallData> OnCallGenerated;
     public event Action<CallData> OnCallAccepted;
     public event Action<CallData> OnCallDeclined;
     public event Action<CallData> OnCallCompleted;
 
-    private void Start()
+   
+    void Start()
     {
         chamadoAtual = null;
         servicoAtivo = false;
@@ -61,15 +62,20 @@ public class CallGenerator : MonoBehaviour
         Debug.Log("Sistema de chamados iniciado!");
     }
 
+
     private void Update()
     {
+        // Impede novos chamados enquanto existir
+        // um chamado pendente ou serviço ativo.
         if (chamadoAtual != null || servicoAtivo)
             return;
 
         tempoRestante -= Time.deltaTime;
 
         if (tempoRestante <= 0f)
+        {
             GerarChamado();
+        }
     }
 
     private void AgendarProximoChamado()
@@ -87,9 +93,11 @@ public class CallGenerator : MonoBehaviour
 
     public void GerarChamado()
     {
+        // Proteção contra duplicação
         if (chamadoAtual != null || servicoAtivo)
             return;
 
+        // Verifica os clientes
         if (nomesClientes.Count == 0)
         {
             Debug.LogWarning("Nenhum cliente cadastrado!");
@@ -97,6 +105,7 @@ public class CallGenerator : MonoBehaviour
             return;
         }
 
+        // Filtra endereços válidos
         List<CallLocation> locaisValidos = locaisDisponiveis.FindAll(
             local => local != null &&
                      local.pontoDeSpawn != null &&
@@ -113,16 +122,20 @@ public class CallGenerator : MonoBehaviour
             return;
         }
 
+        // Sorteia cliente
         string nome = nomesClientes[
             UnityEngine.Random.Range(0, nomesClientes.Count)
         ];
 
+        // Sorteia endereço
         CallLocation localEscolhido = locaisValidos[
             UnityEngine.Random.Range(0, locaisValidos.Count)
         ];
 
-        RepairType defeito = (RepairType)UnityEngine.Random.Range(0, 2);
+        // Sorteia defeito
+        RepairType defeito = (RepairType)UnityEngine.Random.Range(0, 3);
 
+        // Cria o chamado
         CallData novoChamado = new CallData();
 
         novoChamado.id = Guid.NewGuid().ToString("N");
@@ -134,7 +147,10 @@ public class CallGenerator : MonoBehaviour
         novoChamado.localizacao = localEscolhido;
         novoChamado.horario = DateTime.Now.ToString("HH:mm");
 
+        // Registra o chamado atual
         chamadoAtual = novoChamado;
+
+        // Adiciona ao histórico
         historicoChamados.Add(novoChamado);
 
         Debug.Log("========== NOVO CHAMADO ==========");
@@ -145,6 +161,7 @@ public class CallGenerator : MonoBehaviour
         Debug.Log("Pagamento: R$ " + novoChamado.pagamento.ToString("F2"));
         Debug.Log("==================================");
 
+        // Notifica os outros sistemas
         OnCallGenerated?.Invoke(novoChamado);
     }
 
@@ -169,6 +186,7 @@ public class CallGenerator : MonoBehaviour
         }
     }
 
+    // ACEITAR CHAMADO
     public void AceitarChamado()
     {
         if (chamadoAtual == null)
@@ -200,29 +218,15 @@ public class CallGenerator : MonoBehaviour
 
         Transform ponto = chamadoAtual.localizacao.pontoDeSpawn;
 
+        // Cria o veículo no endereço
         carroAtivo = Instantiate(
             prefabCarroQuebrado,
             ponto.position,
             ponto.rotation
         );
 
-        BrokenCarInteractable carroReparavel =
-            carroAtivo.GetComponentInChildren<BrokenCarInteractable>();
-
-        if (carroReparavel != null)
-        {
-            carroReparavel.ConfigurarReparo(
-                chamadoAtual.tipoConserto
-            );
-        }
-        else
-        {
-            Debug.LogError(
-                "O prefab do carro não possui BrokenCarInteractable!"
-            );
-        }
-
         chamadoAtual.status = CallStatus.Aceito;
+
         servicoAtivo = true;
 
         Debug.Log("Chamado aceito! Veículo criado no endereço.");
@@ -230,6 +234,7 @@ public class CallGenerator : MonoBehaviour
         OnCallAccepted?.Invoke(chamadoAtual);
     }
 
+    // RECUSAR CHAMADO
     public void RecusarChamado()
     {
         if (chamadoAtual == null)
@@ -247,11 +252,13 @@ public class CallGenerator : MonoBehaviour
 
         OnCallDeclined?.Invoke(chamadoAtual);
 
+        // Libera a chegada de outro chamado
         chamadoAtual = null;
 
         AgendarProximoChamado();
     }
 
+    // CONCLUIR SERVIÇO
     public void ConcluirChamado()
     {
         if (chamadoAtual == null || !servicoAtivo)
@@ -268,13 +275,16 @@ public class CallGenerator : MonoBehaviour
 
         OnCallCompleted?.Invoke(chamadoAtual);
 
+        // Remove o veículo da cena
         if (carroAtivo != null)
         {
             Destroy(carroAtivo);
             carroAtivo = null;
         }
 
+        // Libera o próximo chamado
         chamadoAtual = null;
+
         servicoAtivo = false;
 
         AgendarProximoChamado();
