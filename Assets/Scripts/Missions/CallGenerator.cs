@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -50,7 +49,7 @@ public class CallGenerator : MonoBehaviour
     public event Action<CallData> OnCallDeclined;
     public event Action<CallData> OnCallCompleted;
 
-   
+
     void Start()
     {
         chamadoAtual = null;
@@ -289,4 +288,5 @@ public class CallGenerator : MonoBehaviour
 
         AgendarProximoChamado();
     }
+
 }

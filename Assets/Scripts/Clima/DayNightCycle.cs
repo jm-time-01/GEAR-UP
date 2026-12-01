@@ -7,9 +7,13 @@ public class DayNightCycle : MonoBehaviour
 
     public float duracaoDoDia = 120f;
 
+    public bool EstaDeNoite = false;
+
     private float tempo;
+
     private Material skyboxInstancia;
     public float AnguloAtual { get; private set; }
+
 
     void Start()
     {
@@ -28,6 +32,7 @@ public class DayNightCycle : MonoBehaviour
 
         float angulo = (tempo / duracaoDoDia) * 360f;
         AnguloAtual = angulo;
+        EstaDeNoite = angulo >= 180f;
 
         sol.transform.rotation = Quaternion.Euler(
             angulo, 170f, 0f
@@ -70,5 +75,12 @@ public class DayNightCycle : MonoBehaviour
 
             skyboxInstancia.SetFloat("_Exposure", exposicao);
         }
+    }
+
+    public void  AvancarParaManha()
+    {
+        tempo = duracaoDoDia * 0.125f;
+        EstaDeNoite = false;
+
     }
 }
