@@ -9,9 +9,7 @@ public class CallPopupUI : MonoBehaviour
     public CallGenerator callGenerator;
     public PhoneController phoneController;
 
-    [Header("Tempo do popup")]
-    [Min(1f)]
-    public float tempoExibicao = 8f;
+    private bool telaCompletaAberta;
 
     [Header("Notificação inicial")]
     public GameObject notificacaoChamado;
@@ -52,8 +50,6 @@ public class CallPopupUI : MonoBehaviour
     public TMP_Text textoLocal;
     public Button botaoEntendi;
 
-    private float contadorPopup;
-    private bool popupRecebidoVisivel;
     private bool detalhesServicoAbertos;
 
     private void Start()
@@ -75,7 +71,9 @@ public class CallPopupUI : MonoBehaviour
         }
 
         callGenerator.OnCallGenerated += MostrarChamado;
+
         phoneController.OnPhoneStateChanged += AtualizarEstadoCelular;
+        phoneController.OnFullScreenAppStateChanged += AtualizarEstadoTelaCompleta;
 
         if (botaoAceitar != null)
             botaoAceitar.onClick.AddListener(AceitarChamado);
@@ -94,14 +92,6 @@ public class CallPopupUI : MonoBehaviour
         if (phoneController == null)
             return;
 
-        if (popupRecebidoVisivel && phoneController.IsPhoneOpen)
-        {
-            contadorPopup -= Time.deltaTime;
-
-            if (contadorPopup <= 0f)
-                EsconderPopupRecebido();
-        }
-
         if (notificacaoAtiva)
         {
             contadorNotificacao -= Time.deltaTime;
@@ -110,15 +100,19 @@ public class CallPopupUI : MonoBehaviour
                 EsconderNotificacao();
         }
 
-        // Continua contando mesmo quando o celular é aberto
+        // O lembrete pode aparecer com o celular fechado
+        // ou enquanto a loja estiver aberta.
         if (chamadoPendente)
         {
             contadorLembrete -= Time.deltaTime;
 
             if (contadorLembrete <= 0f)
             {
-                if (!phoneController.IsPhoneOpen)
+                if (!phoneController.IsPhoneOpen ||
+                    phoneController.IsShopOpen)
+                {
                     MostrarNotificacaoPendente();
+                }
 
                 contadorLembrete = intervaloLembrete;
             }
@@ -148,13 +142,19 @@ public class CallPopupUI : MonoBehaviour
                 chamado.pagamento.ToString("F2");
         }
 
-        popupRecebidoVisivel = true;
-        contadorPopup = tempoExibicao;
-
         chamadoPendente = true;
         contadorLembrete = intervaloLembrete;
 
-        if (phoneController != null && phoneController.IsPhoneOpen)
+        // Se a loja estiver aberta, não mostra o popup
+        // nem a notificação inicial.
+        if (phoneController != null &&
+            phoneController.IsShopOpen)
+        {
+            EsconderPopups();
+            EsconderNotificacao();
+        }
+        else if (phoneController != null &&
+                 phoneController.IsPhoneOpen)
         {
             MostrarPopupRecebido();
             EsconderNotificacao();
@@ -162,6 +162,7 @@ public class CallPopupUI : MonoBehaviour
         }
         else
         {
+            EsconderPopups();
             MostrarNotificacao();
         }
 
@@ -170,8 +171,12 @@ public class CallPopupUI : MonoBehaviour
 
     private void MostrarNotificacao()
     {
-        if (phoneController != null && phoneController.IsPhoneOpen)
+        if (phoneController != null &&
+            (phoneController.IsPhoneOpen ||
+             telaCompletaAberta))
+        {
             return;
+        }
 
         if (textoNotificacao != null)
         {
@@ -199,10 +204,17 @@ public class CallPopupUI : MonoBehaviour
 
     private void MostrarNotificacaoPendente()
     {
-        if (phoneController != null && phoneController.IsPhoneOpen)
+        // Permite o lembrete com a loja aberta,
+        // mas não com outros aplicativos abertos.
+        if (phoneController != null &&
+            phoneController.IsPhoneOpen &&
+            !phoneController.IsShopOpen)
+        {
             return;
+        }
 
-        if (notificacaoPendente == null || textoPendente == null)
+        if (notificacaoPendente == null ||
+            textoPendente == null)
         {
             Debug.LogWarning(
                 "Painel ou texto da notificação pendente não configurado!"
@@ -240,14 +252,6 @@ public class CallPopupUI : MonoBehaviour
             popupServicoAceito.SetActive(false);
     }
 
-    private void EsconderPopupRecebido()
-    {
-        popupRecebidoVisivel = false;
-
-        if (popupChamadoRecebido != null)
-            popupChamadoRecebido.SetActive(false);
-    }
-
     public void AceitarChamado()
     {
         if (callGenerator == null)
@@ -280,17 +284,18 @@ public class CallPopupUI : MonoBehaviour
         chamadoPendente = false;
         contadorLembrete = 0f;
 
-        popupRecebidoVisivel = false;
         detalhesServicoAbertos = true;
 
         EsconderNotificacao();
         EsconderNotificacaoPendente();
+        EsconderPopups();
 
-        if (popupChamadoRecebido != null)
-            popupChamadoRecebido.SetActive(false);
-
-        if (phoneController != null && phoneController.IsPhoneOpen)
+        if (phoneController != null &&
+            phoneController.IsPhoneOpen &&
+            !phoneController.IsFullScreenAppOpen)
+        {
             MostrarPopupServico();
+        }
     }
 
     private void MostrarPopupServico()
@@ -312,7 +317,6 @@ public class CallPopupUI : MonoBehaviour
         chamadoPendente = false;
         contadorLembrete = 0f;
 
-        popupRecebidoVisivel = false;
         detalhesServicoAbertos = false;
 
         EsconderPopups();
@@ -339,7 +343,14 @@ public class CallPopupUI : MonoBehaviour
         EsconderNotificacao();
         EsconderNotificacaoPendente();
 
-        if (callGenerator == null || callGenerator.chamadoAtual == null)
+        if (telaCompletaAberta)
+        {
+            EsconderPopups();
+            return;
+        }
+
+        if (callGenerator == null ||
+            callGenerator.chamadoAtual == null)
         {
             EsconderPopups();
             return;
@@ -347,15 +358,30 @@ public class CallPopupUI : MonoBehaviour
 
         if (callGenerator.chamadoAtual.status == CallStatus.Pendente)
         {
-            popupRecebidoVisivel = true;
-            contadorPopup = tempoExibicao;
-
             MostrarPopupRecebido();
         }
-        else if (callGenerator.servicoAtivo && detalhesServicoAbertos)
+        else if (callGenerator.servicoAtivo &&
+                 detalhesServicoAbertos)
         {
             MostrarPopupServico();
         }
+    }
+
+    private void AtualizarEstadoTelaCompleta(bool aberto)
+    {
+        telaCompletaAberta = aberto;
+
+        if (aberto)
+        {
+            EsconderNotificacao();
+            EsconderPopups();
+
+            // Não escondemos a notificação de pedidos pendentes.
+            return;
+        }
+
+        if (phoneController != null)
+            AtualizarEstadoCelular(phoneController.IsPhoneOpen);
     }
 
     private void EsconderPopups()
@@ -373,7 +399,11 @@ public class CallPopupUI : MonoBehaviour
             callGenerator.OnCallGenerated -= MostrarChamado;
 
         if (phoneController != null)
+        {
             phoneController.OnPhoneStateChanged -= AtualizarEstadoCelular;
+
+            phoneController.OnFullScreenAppStateChanged -= AtualizarEstadoTelaCompleta;
+        }
 
         if (botaoAceitar != null)
             botaoAceitar.onClick.RemoveListener(AceitarChamado);

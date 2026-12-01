@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Chave De Boca
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Chave De Boca
-  icon: {fileID: 1652921854, guid: 8700a8d9a0300844b9697ef8f6be0825, type: 3}
+  icon: {fileID: -419748855, guid: 23cf812da5bdbd24194eb54c221f3317, type: 3}
   stackable: 0
   maxStack: 1
   worldPrefab: {fileID: 5002895485544433520, guid: 7d4890e35a590ee49b65b87933a57207, type: 3}
   heldPrefab: {fileID: 5002895485544433520, guid: 7d4890e35a590ee49b65b87933a57207, type: 3}
   heldPosition: {x: 0, y: 0, z: 0}
-  heldRotation: {x: 0, y: 0, z: 0}
+  heldRotation: {x: 30.934, y: -10.266, z: 0.933}
